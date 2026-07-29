@@ -1,0 +1,55 @@
+{
+    "_comment": "DO NOT EDIT: FILE GENERATED AUTOMATICALLY BY PELICAN PANEL - https://pelican.dev - converted from docker-compose.yml (apache/couchdb-docker)",
+    "meta": {
+        "version": "PTDL_v2",
+        "update_url": null
+    },
+    "exported_at": "2026-07-29T00:00:00+00:00",
+    "name": "CouchDB",
+    "author": "admin@example.com",
+    "description": "Apache CouchDB is an open-source, document-oriented NoSQL database that uses JSON for documents, JavaScript for MapReduce queries, and regular HTTP for its API. Converted from the official apache/couchdb-docker compose file.",
+    "features": null,
+    "docker_images": {
+        "CouchDB 3.x": "couchdb:3",
+        "CouchDB 3.3": "couchdb:3.3",
+        "CouchDB 2.x": "couchdb:2",
+        "CouchDB latest": "couchdb:latest"
+    },
+    "file_denylist": [],
+    "startup": "bash -c \"mkdir -p /home/container/data /home/container/logs /opt/couchdb/etc/local.d && printf '[chttpd]\\nport = {{SERVER_PORT}}\\nbind_address = 0.0.0.0\\n\\n[couchdb]\\ndatabase_dir = /home/container/data\\nview_index_dir = /home/container/data\\n\\n[log]\\nfile = /home/container/logs/couch.log\\n' > /opt/couchdb/etc/local.d/local.ini && exec /opt/couchdb/bin/couchdb\"",
+    "config": {
+        "files": "{}",
+        "startup": "{\r\n    \"done\": \"Apache CouchDB has started\"\r\n}",
+        "logs": "{}",
+        "stop": "^C"
+    },
+    "scripts": {
+        "installation": {
+            "script": "#!/bin/ash\n# No compilation/build step is required - the official couchdb image\n# already contains the application. This install step is a no-op placeholder.\necho \"Nothing to install - the couchdb image is pulled directly at container start.\"",
+            "container": "alpine:3.4",
+            "entrypoint": "ash"
+        }
+    },
+    "variables": [
+        {
+            "name": "Admin Username",
+            "description": "The administrator username created on first boot (equivalent to COUCHDB_USER in the compose file).",
+            "env_variable": "COUCHDB_USER",
+            "default_value": "admin",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:60",
+            "field_type": "text"
+        },
+        {
+            "name": "Admin Password",
+            "description": "The administrator password created on first boot (equivalent to COUCHDB_PASSWORD in the compose file).",
+            "env_variable": "COUCHDB_PASSWORD",
+            "default_value": "",
+            "user_viewable": true,
+            "user_editable": true,
+            "rules": "required|string|max:191",
+            "field_type": "text"
+        }
+    ]
+}
